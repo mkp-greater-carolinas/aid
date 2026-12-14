@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>MKP Greater Carolinas: Financial Assistance Form</title>
+<style>body{font-family:Arial,sans-serif;text-align:center;padding:48px 20px}a{color:#2B5A9E;font-size:20px}</style>
+</head>
+<body>
+<p>Opening your form...</p>
+<p><a id="go" href="https://docs.google.com/forms/d/e/1FAIpQLSc5KcMRppDv81f-theXKYLmDlpgw-tDF3PdD8wp89JhgBEUqA/viewform">Tap here if it doesn't open</a></p>
+<script>
+var form = "https://docs.google.com/forms/d/e/1FAIpQLSc5KcMRppDv81f-theXKYLmDlpgw-tDF3PdD8wp89JhgBEUqA/viewform";
+var got = new URLSearchParams(location.hash.slice(1));
+var out = new URLSearchParams({usp: "pp_url"});
+function add(key, value) {
+  value = (value || "").trim();
+  if (value && value.indexOf("[[") === -1) out.set(key, value);
+}
+add("entry.1893013544", got.get("n"));
+add("entry.837061508", (got.get("e") || "").replace(/ /g, "+"));
+add("entry.1550581604", got.get("p"));
+var url = form + "?" + out.toString();
+document.getElementById("go").href = url;
+location.replace(url);
+</script>
+</body>
+</html>
